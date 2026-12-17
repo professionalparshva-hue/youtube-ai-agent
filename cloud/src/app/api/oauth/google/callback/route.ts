@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { isOperator } from "@/lib/auth";
+
 import { secretsMatch } from "@/lib/crypto";
 import { errorMessage } from "@/lib/errors";
 import { connectYouTubeChannel } from "@/services/youtubeAuth";
@@ -10,7 +10,7 @@ const OAUTH_COOKIE = "lumen_oauth";
 
 /** Google redirects here after consent. */
 export async function GET(request: NextRequest) {
-  if (!(await isOperator())) return NextResponse.redirect(new URL("/login", request.url));
+  
 
   const params = request.nextUrl.searchParams;
   const [expectedState, channelId] = (request.cookies.get(OAUTH_COOKIE)?.value ?? "").split(":");
