@@ -19,5 +19,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!login|privacy|terms|api/render/webhook|api/autopilot/tick|api/wan2gp|api/pinterest|api/flow|_next/static|_next/image|favicon.ico|fonts/).*)"],
+  matcher: matcher: ["/((?!login|privacy|terms|api/oauth/google/callback|api/render/webhook|api/autopilot/tick|api/wan2gp|api/pinterest|api/flow|_next/static|_next/image|favicon.ico|fonts/).*)"],
 };
