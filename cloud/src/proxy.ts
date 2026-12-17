@@ -6,6 +6,8 @@ import { SESSION_COOKIE, verifySessionToken } from "@/lib/session";
  * workers call with their own bearer secret (render webhook, autopilot tick, Wan2GP, Pinterest and Flow workers).
  */
 export async function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname === "/api/oauth/google/callback") {
+    return NextResponse.next();
   if (await verifySessionToken(request.cookies.get(SESSION_COOKIE)?.value)) return NextResponse.next();
 
   if (request.nextUrl.pathname.startsWith("/api/")) {
